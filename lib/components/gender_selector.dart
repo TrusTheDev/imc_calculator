@@ -27,8 +27,8 @@ class _GenderSelector extends State<GenderSelector> {
             child: Container(
               decoration: BoxDecoration(
                 color: selectedGender == "Hombre"
-                ? AppColors.backgroundComponent
-                : AppColors.backgroundComponentSelected,
+                ? AppColors.backgroundComponentSelected
+                : AppColors.backgroundComponent,
                 borderRadius: BorderRadius.circular(16)
               ),
               child: Padding(
@@ -57,8 +57,8 @@ class _GenderSelector extends State<GenderSelector> {
             child: Container(
                       decoration: BoxDecoration(
                 color: selectedGender == "Mujer"
-                ? AppColors.backgroundComponent
-                : AppColors.backgroundComponentSelected,
+                ? AppColors.backgroundComponentSelected
+                : AppColors.backgroundComponent,
                 borderRadius: BorderRadius.circular(16)
               ),
               child: Padding(

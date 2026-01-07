@@ -15,31 +15,40 @@ class _HeightSelectorState extends State<HeightSelector> {
   @override
   Widget build(BuildContext context) {
     int shortheight = height.toInt();
-    return Column(
-      children: [
-        Text("ALTURA", style: TextStyles.bodyText,),
-        Text("$shortheight cm", style: TextStyle(
-          color: Colors.white, fontSize: 38, fontWeight: FontWeight.bold
-        )),
-        SliderTheme(
-          data: SliderTheme.of(context).copyWith(
-            valueIndicatorTextStyle: const TextStyle(
-              color: Colors.black,
+    return Padding(
+      padding: const EdgeInsets.only(left: 16, right: 16),
+      child: Container(
+        decoration: BoxDecoration(
+          color: AppColors.backgroundComponent,
+          borderRadius: BorderRadius.circular(16)
+        ),
+        child: Column(
+          children: [
+            Text("ALTURA", style: TextStyles.bodyText,),
+            Text("$shortheight cm", style: TextStyle(
+              color: Colors.white, fontSize: 38, fontWeight: FontWeight.bold
+            )),
+            SliderTheme(
+              data: SliderTheme.of(context).copyWith(
+                valueIndicatorTextStyle: const TextStyle(
+                  color: Colors.black,
+                )
+              ),
+              child: Slider(value: height, onChanged: (value){
+                setState(() {
+                  height = value;
+                });
+              },
+              min: 150,
+              max: 220,
+              divisions: 70,
+              activeColor: AppColors.primary,
+              label: "$shortheight",
+              ),
             )
-          ),
-          child: Slider(value: height, onChanged: (value){
-            setState(() {
-              height = value;
-            });
-          },
-          min: 150,
-          max: 220,
-          divisions: 70,
-          activeColor: AppColors.primary,
-          label: "$shortheight",
-          ),
-        )
-      ],
+          ],
+        ),
+      ),
     );
   }
 }
