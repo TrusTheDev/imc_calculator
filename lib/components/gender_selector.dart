@@ -3,30 +3,27 @@ import 'package:imc_calculator/core/app_colors.dart';
 import 'package:imc_calculator/core/text_styles.dart';
 
 class GenderSelector extends StatefulWidget {
-  const GenderSelector({super.key});
-
+  const GenderSelector({super.key, required this.genre, required this.menSelected, required this.womSelected});
+  final String? genre;
+  final Function menSelected;
+  final Function womSelected;
   @override
   State<GenderSelector> createState() => _GenderSelector();
 }
 
 class _GenderSelector extends State<GenderSelector> {
-  String? selectedGender;
 
   @override
   Widget build(BuildContext context) {
     return Row(children: [
       Expanded(
         child: GestureDetector(
-          onTap: (){
-            setState(() {
-                selectedGender = "Hombre";
-            });
-          },
+          onTap: (){widget.menSelected();},
           child: Padding(
             padding: const EdgeInsets.only(left: 16, top: 16, bottom: 16, right: 8),
             child: Container(
               decoration: BoxDecoration(
-                color: selectedGender == "Hombre"
+                color: widget.genre == "Hombre"
                 ? AppColors.backgroundComponentSelected
                 : AppColors.backgroundComponent,
                 borderRadius: BorderRadius.circular(16)
@@ -47,16 +44,12 @@ class _GenderSelector extends State<GenderSelector> {
       ),
       Expanded(
         child: GestureDetector(
-          onTap: (){
-            setState(() {
-              selectedGender = "Mujer";
-            });
-          },
+          onTap: (){widget.womSelected();},
           child: Padding(
             padding: const EdgeInsets.only(left: 8, top: 16, bottom: 16, right: 16),
             child: Container(
                       decoration: BoxDecoration(
-                color: selectedGender == "Mujer"
+                color: widget.genre == "Mujer"
                 ? AppColors.backgroundComponentSelected
                 : AppColors.backgroundComponent,
                 borderRadius: BorderRadius.circular(16)

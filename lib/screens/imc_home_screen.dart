@@ -6,20 +6,24 @@ import 'package:imc_calculator/components/send_component.dart';
 
 class ImcHomeScreen extends StatefulWidget {
   const ImcHomeScreen({super.key});
+
+
   @override
   State<ImcHomeScreen> createState() => _MyWidgetState();
 }
 
+  String? genre;
+  int height = 160;
+  int weight = 90;
+  int age = 21;
+
 class _MyWidgetState extends State<ImcHomeScreen> {
   @override
   Widget build(BuildContext context) {
-    String? genre;
-    int height;
-    int weight;
-    int age;
+
     return Column(
       children: [
-        GenderSelector(),
+        GenderSelector(genre: genre, menSelected: (){setState(() {genre = "Hombre";});}, womSelected: (){setState(() {genre = "Mujer";});},),
         HeightSelector(),
         NumberSelector(),
         Spacer(),
