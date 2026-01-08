@@ -13,7 +13,7 @@ class ImcHomeScreen extends StatefulWidget {
 }
 
   String? genre;
-  int height = 160;
+  double height = 160;
   int weight = 90;
   int age = 21;
 
@@ -24,7 +24,7 @@ class _MyWidgetState extends State<ImcHomeScreen> {
     return Column(
       children: [
         GenderSelector(genre: genre, menSelected: (){setState(() {genre = "Hombre";});}, womSelected: (){setState(() {genre = "Mujer";});},),
-        HeightSelector(),
+        HeightSelector(unity: "ALTURA", value: height, measure: "cm", setHeight: (value){setState(() {height = value;});},),
         NumberSelector(),
         Spacer(),
         SendComponent(),

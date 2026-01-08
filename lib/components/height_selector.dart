@@ -3,18 +3,32 @@ import 'package:imc_calculator/core/app_colors.dart';
 import 'package:imc_calculator/core/text_styles.dart';
 
 class HeightSelector extends StatefulWidget {
-  const HeightSelector({super.key});
+  const HeightSelector({
+    super.key,
+    required this.unity,
+    required this.value,
+    required this.measure,
+    required this.setHeight,});
+
+  final String unity;
+  final double value;
+  final String measure;
+  final Function setHeight;
 
   @override
   State<HeightSelector> createState() => _HeightSelectorState();
 }
 
 class _HeightSelectorState extends State<HeightSelector> {
-  double height = 170; //altura inicial
+  //altura inicial
   
   @override
   Widget build(BuildContext context) {
-    int shortheight = height.toInt();
+    String unity = widget.unity;
+    String measure = widget.measure;
+    double doubleValue = widget.value; 
+    int shortheight = doubleValue.toInt();
+
     return Padding(
       padding: const EdgeInsets.only(left: 16, right: 16),
       child: Container(
@@ -24,8 +38,8 @@ class _HeightSelectorState extends State<HeightSelector> {
         ),
         child: Column(
           children: [
-            Text("ALTURA", style: TextStyles.bodyText,),
-            Text("$shortheight cm", style: TextStyle(
+            Text("$unity", style: TextStyles.bodyText,),
+            Text("$shortheight $measure", style: TextStyle(
               color: Colors.white, fontSize: 38, fontWeight: FontWeight.bold
             )),
             SliderTheme(
@@ -34,11 +48,7 @@ class _HeightSelectorState extends State<HeightSelector> {
                   color: Colors.black,
                 )
               ),
-              child: Slider(value: height, onChanged: (value){
-                setState(() {
-                  height = value;
-                });
-              },
+              child: Slider(value: doubleValue, onChanged: (value){widget.setHeight(value);},
               min: 150,
               max: 220,
               divisions: 70,
