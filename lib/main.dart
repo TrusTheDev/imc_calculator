@@ -12,15 +12,6 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var selectedIndex = 0;
-
-    Widget page;
-    switch (selectedIndex){
-      case 0:
-        page = ImcHomeScreen();
-      default:
-        throw UnimplementedError('no widget for $selectedIndex');
-    }
 
 
 
@@ -32,7 +23,7 @@ class MainApp extends StatelessWidget {
           foregroundColor: Colors.black,
           title: Text("Imc calculator"),),
         backgroundColor: AppColors.background,
-        body: page,
+        body: ImcHomeScreen(),
       ),
     );
   }

@@ -27,7 +27,7 @@ class _MyWidgetState extends State<ImcHomeScreen> {
         HeightSelector(unity: "ALTURA", value: height, measure: "cm", setHeight: (value){setState(() {height = value;});},),
         NumberSelector(age: age, weight: weight, returnWeight: (value){setState(() {weight = value;});}, returnAge: (value){setState(() {age = value;});}),
         Spacer(),
-        SendComponent(),
+        if (genre != null)SendComponent(height: height,age: age,genre: genre!,weight: weight,),
       ],
     );
   }

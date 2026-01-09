@@ -39,6 +39,7 @@ class _GenericNumberSelectorState extends State<GenericNumberSelector> {
               Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: FloatingActionButton(
+                  heroTag: null,
                   onPressed: widget.onDecrement, 
                   shape: CircleBorder(),
                   backgroundColor: AppColors.primary,
@@ -46,6 +47,7 @@ class _GenericNumberSelectorState extends State<GenericNumberSelector> {
               ),
                 SizedBox(width: 8,),
               FloatingActionButton(
+                heroTag: null,
                 onPressed: widget.onIncrement, 
                 shape: CircleBorder(),
                 backgroundColor: AppColors.primary,
